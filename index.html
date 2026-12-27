@@ -115,7 +115,40 @@ html.gate-open,html.gate-open body{overflow:hidden;touch-action:none}
 .gate-reveal .gr-place{font-size:15px;color:#f5dfc0;margin-top:4px}
 .gate-enter{margin-top:18px;padding:13px 30px;border:1px solid rgba(255,216,148,.7);border-radius:99px;background:linear-gradient(135deg,#9b1652,#6e0c3a);color:#fff2dc;font:16px/1 Marcellus,Georgia,serif;cursor:pointer;box-shadow:0 8px 26px rgba(0,0,0,.45)}
 .gate-enter:hover{filter:brightness(1.08)}
-@media(prefers-reduced-motion:reduce){.hint i,.ring-btn svg,.ring-btn.hint-glow::before{animation:none}}
+/* Royal Varmaala Game */
+.vm-wrap{margin-top:8px;padding:18px 14px 20px;border-radius:22px;background:radial-gradient(ellipse at 50% 0%,#541634 0%,#2d0d1d 72%,#1e0813 100%);border:1.5px solid rgba(255,216,148,.52);box-shadow:0 16px 40px rgba(38,10,22,.36);color:#fff2dc;position:relative;overflow:hidden}
+.vm-sub{font-size:15px;color:#f5dfc0;margin:2px auto 14px;max-width:320px;text-wrap:balance}
+.vm-arena{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:end;height:clamp(250px,62vw,300px);padding:14px 8px 10px;border-radius:16px;background:radial-gradient(ellipse at 50% 35%,rgba(255,204,120,.16),transparent 65%);border:1px solid rgba(255,216,148,.24);overflow:hidden;touch-action:pan-y}
+.vm-target{position:absolute;left:50%;right:8px;top:24px;border-top:1.5px dashed rgba(255,216,148,.65);pointer-events:none;z-index:2;transition:opacity .35s ease}
+.vm-target span{position:absolute;right:2px;top:-18px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#ffd894;opacity:.9}
+.vm-wrap.won .vm-target{opacity:0}
+.vm-slot{position:relative;display:flex;flex-direction:column;align-items:center;height:100%;justify-content:flex-start}
+.vm-card{position:relative;width:100%;max-width:154px;aspect-ratio:3/4;border-radius:999px 999px 14px 14px;overflow:hidden;border:2px solid rgba(255,216,148,.78);box-shadow:0 10px 26px rgba(0,0,0,.48),0 0 0 4px rgba(122,14,66,.28);background:#2e0c1e;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.vm-card img{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.vm-card.groom{cursor:grab;touch-action:none;will-change:transform}
+.vm-card.groom:active{cursor:grabbing}
+.vm-card.bride{animation:vmBrideFloat 3.2s ease-in-out infinite}
+.vm-wrap.won .vm-card.bride{animation:none}
+.vm-wrap.won .vm-card.groom{box-shadow:0 0 28px rgba(255,204,110,.65),0 0 0 4px rgba(255,216,148,.5)}
+@keyframes vmBrideFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.vm-name{position:absolute;left:0;right:0;bottom:0;padding:18px 6px 6px;font-size:13px;letter-spacing:.06em;color:#ffd894;background:linear-gradient(180deg,transparent,rgba(26,7,17,.88));text-align:center}
+.vm-garland{position:absolute;left:50%;top:12%;width:58%;max-width:170px;transform:translate(-50%,-18px) scale(.85);opacity:0;pointer-events:none;z-index:4;filter:drop-shadow(0 6px 14px rgba(0,0,0,.5));transition:transform .8s cubic-bezier(.22,1,.36,1),opacity .55s ease}
+.vm-wrap.won .vm-garland{transform:translate(4%,22px) scale(.92);opacity:1}
+.vm-canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+.vm-meter{height:8px;width:84%;margin:14px auto 4px;border-radius:99px;background:rgba(255,216,148,.18);overflow:hidden}
+.vm-meter i{display:block;height:100%;width:0%;border-radius:99px;background:linear-gradient(90deg,#e98a15,#ffd894);transition:width .08s linear}
+.vm-status{min-height:24px;font-size:15px;color:#ffdca3;margin:8px 0 4px;text-wrap:balance}
+.vm-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:10px 26px;margin-top:6px;border:1px solid rgba(255,216,148,.68);border-radius:99px;background:linear-gradient(135deg,#9b1652,#6e0c3a);color:#fff2dc;font:16px/1 Marcellus,Georgia,serif;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.35);user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.vm-btn:active{transform:scale(.96)}
+.vm-btn.alt{background:transparent;color:#ffd894;font-size:14px;min-height:42px;padding:8px 20px;border-color:rgba(255,216,148,.42);box-shadow:none}
+/* Pushpa Vrishti (Shower of Blessings) */
+.pv-wrap{margin-top:8px;padding:18px 14px 20px;border-radius:22px;background:linear-gradient(180deg,#3a1026 0%,#220916 100%);border:1.5px solid rgba(255,216,148,.52);box-shadow:0 16px 40px rgba(38,10,22,.36);color:#fff2dc}
+.pv-stage{position:relative;width:100%;aspect-ratio:3/4;border-radius:16px;overflow:hidden;border:1.5px solid rgba(255,216,148,.55);box-shadow:0 12px 30px rgba(0,0,0,.45);cursor:pointer;touch-action:pan-y;user-select:none;-webkit-tap-highlight-color:transparent;background:#220916}
+.pv-stage img{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.pv-canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+.pv-badge{position:absolute;top:12px;left:50%;transform:translateX(-50%);z-index:3;pointer-events:none;white-space:nowrap;padding:6px 14px;border-radius:99px;background:rgba(34,9,22,.78);border:1px solid rgba(255,216,148,.48);font-size:13px;color:#ffd894;backdrop-filter:blur(6px)}
+.pv-cap{position:absolute;left:12px;right:12px;bottom:12px;z-index:3;pointer-events:none;padding:8px 14px;border-radius:99px;background:rgba(34,9,22,.72);border:1px solid rgba(255,216,148,.32);font-size:13px;color:#fff0d4;backdrop-filter:blur(5px)}
+@media(prefers-reduced-motion:reduce){.hint i,.ring-btn svg,.ring-btn.hint-glow::before,.vm-card.bride{animation:none}}
 </style>
 </head>
 <body>
@@ -445,6 +478,55 @@ $("sheet").innerHTML = `
 
   ${venueBlock()}
 
+  <section id="varmaala">
+    <h2>Varmaala Time</h2>
+    ${ORN()}
+    <div class="vm-wrap" id="vmWrap">
+      <p class="vm-sub">Drag ${esc(A.name)} up — or tap &amp; hold the button — before his friends let him dip!</p>
+      <div class="vm-arena" id="vmArena">
+        <div class="vm-target"><span>Garland height</span></div>
+        <div class="vm-slot">
+          <div class="vm-card bride">
+            <img src="assets/varmaala-bride.jpg" alt="${esc(B.name)} holding the marigold varmaala">
+            <span class="vm-name">${esc(B.name)}</span>
+          </div>
+        </div>
+        <div class="vm-slot">
+          <div class="vm-card groom" id="vmGroom">
+            <img src="assets/varmaala-groom.jpg" alt="${esc(A.name)} in royal sherwani">
+            <span class="vm-name">${esc(A.name)}</span>
+          </div>
+        </div>
+        <svg class="vm-garland" viewBox="0 0 180 70" fill="none" aria-hidden="true">
+          <path d="M12 10 Q90 88 168 10" stroke="#c84b11" stroke-width="16" stroke-linecap="round"/>
+          <path d="M12 10 Q90 88 168 10" stroke="#f59e0b" stroke-width="11" stroke-dasharray="1 13" stroke-linecap="round"/>
+          <path d="M12 10 Q90 88 168 10" stroke="#ffd894" stroke-width="5" stroke-dasharray="1 18" stroke-linecap="round"/>
+          <circle cx="90" cy="48" r="8" fill="#b51c5f" stroke="#ffd894" stroke-width="2"/>
+        </svg>
+        <canvas class="vm-canvas" id="vmCanvas" aria-hidden="true"></canvas>
+      </div>
+      <div class="vm-meter"><i id="vmBar"></i></div>
+      <p class="vm-status" id="vmStatus">Lift ${esc(A.name)} up to the golden line!</p>
+      <button class="vm-btn" id="vmLift" type="button">Lift ${esc(A.name)} &uarr;</button>
+      <button class="vm-btn alt" id="vmReset" type="button" style="display:none">Play Again &#x21bb;</button>
+    </div>
+  </section>
+
+  <section id="pushpa">
+    <h2>Shower of Blessings</h2>
+    ${ORN()}
+    <div class="pv-wrap">
+      <p class="vm-sub">Tap or swipe over the royal mandap to shower marigold &amp; rose petals for ${esc(A.name)} &amp; ${esc(B.name)}.</p>
+      <div class="pv-stage" id="pvStage">
+        <img src="assets/pushpa-mandap.jpg" alt="Royal Rajasthani wedding mandap illuminated at twilight">
+        <div class="pv-badge" id="pvCount">0 blessings showered</div>
+        <div class="pv-cap">Tap or glide your finger to shower petals</div>
+        <canvas class="pv-canvas" id="pvCanvas" aria-hidden="true"></canvas>
+      </div>
+      <button class="vm-btn" id="pvBurst" type="button">Shower Petals &#x2728;</button>
+    </div>
+  </section>
+
   <section id="rsvp">
     <h2>RSVP</h2>
     ${ORN()}
@@ -539,6 +621,195 @@ if (gate && ringStage && ringBtn) {
       ringStage.appendChild(s);
       s.addEventListener("animationend", () => s.remove());
     }
+  });
+}
+
+/* 9. Illustrated Varmaala Game (drag + tap/hold + spring/gravity physics + canvas petal burst) */
+const vmWrap = $("vmWrap"), vmArena = $("vmArena"), vmGroom = $("vmGroom"), vmBar = $("vmBar"), vmStatus = $("vmStatus"), vmLift = $("vmLift"), vmReset = $("vmReset"), vmCanvas = $("vmCanvas");
+if (vmWrap && vmGroom && vmCanvas) {
+  const ctx = vmCanvas.getContext("2d");
+  const MAX_DROP = 64;
+  let pos = MAX_DROP, vel = 0, won = false, dragging = false, startY = 0, startPos = MAX_DROP, holding = false, holdTimer = null, rafId = null;
+  let burst = [];
+  const resizeVm = () => {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    vmCanvas.width = Math.max(1, Math.round(vmArena.clientWidth * dpr));
+    vmCanvas.height = Math.max(1, Math.round(vmArena.clientHeight * dpr));
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  };
+  resizeVm();
+  addEventListener("resize", resizeVm);
+  const spawnBurst = () => {
+    const w = vmArena.clientWidth, h = vmArena.clientHeight;
+    const cols = ["#f59e0b", "#ffd894", "#d9305c", "#e98a15", "#fff2dc"];
+    for (let i = 0; i < 48; i++) {
+      const a = Math.random() * Math.PI * 2, sp = 2.2 + Math.random() * 5.2;
+      burst.push({ x: w * 0.56 + (Math.random() - .5) * 40, y: h * 0.32, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 2.6, r: 4 + Math.random() * 5, rot: Math.random() * 6.28, vr: (Math.random() - .5) * .22, c: cols[i % cols.length], life: 1 });
+    }
+  };
+  const step = () => {
+    const w = vmArena.clientWidth, h = vmArena.clientHeight;
+    let active = false;
+    if (!won) {
+      if (!dragging) {
+        if (holding) { vel -= 1.35; active = true; }
+        else if (pos < MAX_DROP) { vel += 0.19; active = true; }
+        vel *= 0.9;
+        pos += vel;
+        if (pos > MAX_DROP) { pos = MAX_DROP; vel = Math.abs(vel) > 1.2 ? -vel * 0.32 : 0; }
+        if (pos <= 0) {
+          pos = 0; vel = 0; won = true;
+          vmWrap.classList.add("won");
+          vmStatus.textContent = `Varmaala Complete! Blessings to ${A.name} & ${B.name}!`;
+          vmLift.style.display = "none";
+          vmReset.style.display = "inline-flex";
+          holding = false;
+          spawnBurst();
+        }
+      }
+      const pct = Math.max(0, Math.min(100, Math.round((1 - pos / MAX_DROP) * 100)));
+      vmGroom.style.transform = `translate3d(0, ${pos}px, 0)`;
+      vmBar.style.width = `${pct}%`;
+      if (!won && pct > 0) {
+        vmStatus.textContent = pct >= 75 ? "Almost there! Hold him steady!" : pct >= 40 ? "Higher! His friends are cheering!" : `Lift ${A.name} up to the golden line!`;
+      }
+    }
+    if (burst.length) {
+      active = true;
+      ctx.clearRect(0, 0, w, h);
+      burst = burst.filter(p => p.life > 0.02);
+      burst.forEach(p => {
+        p.x += p.vx; p.y += p.vy; p.vy += 0.12; p.vx *= 0.985; p.rot += p.vr; p.life -= 0.011;
+        ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot); ctx.globalAlpha = Math.max(0, p.life);
+        ctx.fillStyle = p.c; ctx.beginPath(); ctx.ellipse(0, 0, p.r, p.r * 0.56, 0, 0, 6.283); ctx.fill(); ctx.restore();
+      });
+    } else if (!won) {
+      ctx.clearRect(0, 0, w, h);
+    }
+    if (active || dragging) rafId = requestAnimationFrame(step);
+    else rafId = null;
+  };
+  const kick = () => { if (!rafId) rafId = requestAnimationFrame(step); };
+  vmGroom.style.transform = `translate3d(0, ${pos}px, 0)`;
+  vmGroom.addEventListener("pointerdown", e => {
+    if (won) return;
+    dragging = true; startY = e.clientY; startPos = pos; vel = 0;
+    vmGroom.setPointerCapture(e.pointerId); kick();
+  });
+  vmGroom.addEventListener("pointermove", e => {
+    if (!dragging || won) return;
+    const next = Math.max(0, Math.min(MAX_DROP, startPos + (e.clientY - startY)));
+    vel = next - pos; pos = next;
+    vmGroom.style.transform = `translate3d(0, ${pos}px, 0)`;
+    const pct = Math.max(0, Math.min(100, Math.round((1 - pos / MAX_DROP) * 100)));
+    vmBar.style.width = `${pct}%`;
+    if (pos <= 2) { dragging = false; pos = 0; kick(); }
+  });
+  const endDrag = () => { if (dragging) { dragging = false; kick(); } };
+  vmGroom.addEventListener("pointerup", endDrag);
+  vmGroom.addEventListener("pointercancel", endDrag);
+  vmLift.addEventListener("click", () => { if (!won) { vel -= 7.8; kick(); } });
+  vmLift.addEventListener("pointerdown", () => { if (!won) { holding = true; kick(); } });
+  const stopHold = () => { holding = false; };
+  addEventListener("pointerup", stopHold);
+  addEventListener("pointercancel", stopHold);
+  vmReset.addEventListener("click", () => {
+    won = false; pos = MAX_DROP; vel = 0; holding = false; burst = [];
+    vmWrap.classList.remove("won");
+    vmGroom.style.transform = `translate3d(0, ${pos}px, 0)`;
+    vmBar.style.width = "0%";
+    vmStatus.textContent = `Lift ${A.name} up to the golden line!`;
+    vmLift.style.display = "inline-flex";
+    vmReset.style.display = "none";
+    ctx.clearRect(0, 0, vmArena.clientWidth, vmArena.clientHeight);
+  });
+}
+
+/* 10. Pushpa Vrishti — Interactive Shower of Blessings */
+const pvStage = $("pvStage"), pvCanvas = $("pvCanvas"), pvCount = $("pvCount"), pvBurst = $("pvBurst");
+if (pvStage && pvCanvas) {
+  const pctx = pvCanvas.getContext("2d");
+  const KEY = "bwd_blessings";
+  let count = Math.max(0, parseInt(localStorage.getItem(KEY) || "0", 10) || 0);
+  const showCount = () => { pvCount.textContent = count === 1 ? "1 blessing showered" : `${count} blessings showered`; };
+  showCount();
+  let items = [], glowDiyas = [], pvRaf = null;
+  const resizePv = () => {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    pvCanvas.width = Math.max(1, Math.round(pvStage.clientWidth * dpr));
+    pvCanvas.height = Math.max(1, Math.round(pvStage.clientHeight * dpr));
+    pctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  };
+  resizePv();
+  addEventListener("resize", resizePv);
+  const petalCols = ["#f59e0b", "#ea580c", "#d9305c", "#fbbf24", "#be123c", "#ffe4b5"];
+  const addPetal = (x, y, spread = 24) => {
+    if (items.length > 160) items.shift();
+    items.push({
+      x: x + (Math.random() - .5) * spread,
+      y: y + (Math.random() - .5) * spread,
+      vx: (Math.random() - .5) * 2.2,
+      vy: 0.7 + Math.random() * 1.9,
+      r: 4.5 + Math.random() * 5.5,
+      rot: Math.random() * 6.28,
+      vr: (Math.random() - .5) * 0.08,
+      sway: Math.random() * 6.28,
+      c: petalCols[(Math.random() * petalCols.length) | 0],
+      life: 1
+    });
+  };
+  const addGlow = (x, y) => {
+    if (glowDiyas.length > 18) glowDiyas.shift();
+    glowDiyas.push({ x, y, vy: -0.6 - Math.random() * 0.7, sway: Math.random() * 6.28, r: 6 + Math.random() * 4, life: 1 });
+  };
+  const loop = () => {
+    const w = pvStage.clientWidth, h = pvStage.clientHeight;
+    pctx.clearRect(0, 0, w, h);
+    items = items.filter(p => p.life > 0.02 && p.y < h + 20);
+    items.forEach(p => {
+      p.sway += 0.04;
+      p.x += p.vx + Math.sin(p.sway) * 0.65;
+      p.y += p.vy;
+      p.rot += p.vr;
+      p.life -= 0.0055;
+      pctx.save(); pctx.translate(p.x, p.y); pctx.rotate(p.rot); pctx.globalAlpha = Math.max(0, Math.min(1, p.life));
+      pctx.fillStyle = p.c; pctx.beginPath(); pctx.ellipse(0, 0, p.r, p.r * 0.56, 0, 0, 6.283); pctx.fill(); pctx.restore();
+    });
+    glowDiyas = glowDiyas.filter(g => g.life > 0.02 && g.y > -20);
+    glowDiyas.forEach(g => {
+      g.sway += 0.03; g.x += Math.sin(g.sway) * 0.45; g.y += g.vy; g.life -= 0.006;
+      const gr = pctx.createRadialGradient(g.x, g.y, 1, g.x, g.y, g.r * 2.2);
+      gr.addColorStop(0, `rgba(255,244,200,${g.life})`);
+      gr.addColorStop(0.45, `rgba(255,190,70,${g.life * 0.65})`);
+      gr.addColorStop(1, "rgba(255,160,30,0)");
+      pctx.fillStyle = gr; pctx.beginPath(); pctx.arc(g.x, g.y, g.r * 2.2, 0, 6.283); pctx.fill();
+    });
+    if (items.length || glowDiyas.length) pvRaf = requestAnimationFrame(loop);
+    else pvRaf = null;
+  };
+  const kickPv = () => { if (!pvRaf) pvRaf = requestAnimationFrame(loop); };
+  const bumpCount = (n = 1) => { count += n; localStorage.setItem(KEY, String(count)); showCount(); };
+  let lastMove = 0;
+  pvStage.addEventListener("click", e => {
+    const r = pvStage.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+    for (let i = 0; i < 16; i++) addPetal(x, y, 42);
+    addGlow(x, y);
+    bumpCount(1); kickPv();
+  });
+  pvStage.addEventListener("pointermove", e => {
+    if (e.buttons !== 1 && e.pointerType !== "touch") return;
+    const now = performance.now();
+    if (now - lastMove < 45) return;
+    lastMove = now;
+    const r = pvStage.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+    for (let i = 0; i < 4; i++) addPetal(x, y, 24);
+    kickPv();
+  }, { passive: true });
+  pvBurst.addEventListener("click", () => {
+    const w = pvStage.clientWidth, h = pvStage.clientHeight;
+    for (let i = 0; i < 42; i++) addPetal(Math.random() * w, -10 + Math.random() * (h * 0.25), 36);
+    for (let i = 0; i < 5; i++) addGlow(w * (0.18 + Math.random() * 0.64), h * (0.55 + Math.random() * 0.3));
+    bumpCount(1); kickPv();
   });
 }
 
