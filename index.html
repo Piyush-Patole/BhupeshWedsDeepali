@@ -36,6 +36,7 @@ body{font:18px/1.55 Marcellus,"Tiro Devanagari Hindi",Georgia,serif;color:var(--
 .night .fn{color:#ffd894;text-shadow:0 2px 18px rgba(255,190,90,.28)}
 .small{font-size:clamp(16px,calc(var(--t)*.049),21px);line-height:1.45;text-wrap:balance}.bless .big{font-size:clamp(22px,calc(var(--t)*.065),32px)}.bless p{max-width:300px;margin-inline:auto}.bless .gap{margin-top:10px}.gap{margin-top:16px}
 .two .fn{font-size:clamp(42px,calc(var(--t)*.13),68px)}
+.pair-gap{height:clamp(34px,6svh,54px)}
 .hint{position:absolute;z-index:4;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 12svh);text-align:center}
 .hint span{display:inline-block;padding:11px 24px;border-radius:99px;background:rgba(56,12,33,.88);color:#ffe8bf;border:1px solid rgba(255,216,148,.45);box-shadow:0 6px 24px rgba(0,0,0,.32)}
 .hint i{display:block;width:1.5px;height:36px;margin:10px auto 0;background:#ffd894;transform-origin:top;animation:drip 1.8s infinite}
@@ -138,7 +139,7 @@ const sceneOf = f => f.scene || (/reception|after ?party|vidaa?i|griha/i.test(f.
   : /haldi|meh[ea]?n?di|pu?o?ja|poojan|tilak|chaak|mayra|bhaat|mandap|ganesh/i.test(f.name) || (f.time && f.time < "17:00") ? "day" : "night");
 const fnHtml = (f, n) => `<div class="fn write">${esc(f.name)}</div>` + p("big", longDay(f.date)) + p("small", [clock(f.time), f.place].filter(Boolean).join(", ")) + (n > 1 ? "" : p("small", f.dress && `${W.dress}: ${f.dress}`));
 const fnCards = s => { const l = DATA.functions.filter(f => sceneOf(f) === s), n = l.length > 4 ? 2 : 1, out = [];
-  for (let i = 0; i < l.length; i += n) out.push(l.slice(i, i + n).map(f => fnHtml(f, n)).join('<div class="gap"></div>')); return { list: out, two: n > 1 }; };
+  for (let i = 0; i < l.length; i += n) out.push(l.slice(i, i + n).map(f => fnHtml(f, n)).join('<div class="pair-gap"></div>')); return { list: out, two: n > 1 }; };
 const D = fnCards("day"), N = fnCards("night"), R = fnCards("after");
 const blessed = DATA.blessings.length ? p("small", W.blessings) + DATA.blessings.map(b => p("big gap", b)).join("") : "";
 const familyBlock = (txt) => txt ? txt.split("\n").map(line => p("small", line)).join("") : "";
