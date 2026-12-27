@@ -542,14 +542,14 @@ $("sheet").innerHTML = `
     <h2>Shower of Blessings</h2>
     ${ORN()}
     <div class="pv-wrap">
-      <p class="vm-sub">Tap or swipe over the royal mandap to shower marigold &amp; rose petals for ${esc(A.name)} &amp; ${esc(B.name)}.</p>
+      <p class="vm-sub">Shagun of love &mdash; bless ${esc(A.name)} &amp; ${esc(B.name)} with 101 auspicious blessings of marigold &amp; rose petals!</p>
       <div class="pv-stage" id="pvStage">
         <img src="assets/pushpa-mandap-couple.jpg" alt="${esc(A.name)} and ${esc(B.name)} wearing varmaala garlands in the royal wedding mandap">
-        <div class="pv-badge" id="pvCount">0 blessings showered</div>
-        <div class="pv-cap">Tap or glide your finger to shower petals</div>
+        <div class="pv-badge" id="pvCount">0 / 101 blessings showered</div>
+        <div class="pv-cap">Tap or glide your finger to offer a blessing</div>
         <canvas class="pv-canvas" id="pvCanvas" aria-hidden="true"></canvas>
       </div>
-      <button class="vm-btn" id="pvBurst" type="button">Shower Petals &#x2728;</button>
+      <button class="vm-btn" id="pvBurst" type="button">Shower Blessings &#x2728;</button>
     </div>
   </section>
 
@@ -757,7 +757,10 @@ if (pvStage && pvCanvas) {
   const pctx = pvCanvas.getContext("2d");
   const KEY = "bwd_blessings";
   let count = Math.max(0, parseInt(localStorage.getItem(KEY) || "0", 10) || 0);
-  const showCount = () => { pvCount.textContent = count === 1 ? "1 blessing showered" : `${count} blessings showered`; };
+  const GOAL = 101;
+  const showCount = () => {
+    pvCount.textContent = count >= GOAL ? `${count} blessings · Shubh Mangal! \u2728` : `${count} / ${GOAL} blessings showered`;
+  };
   showCount();
   let items = [], glowDiyas = [], pvRaf = null;
   const resizePv = () => {
@@ -814,7 +817,15 @@ if (pvStage && pvCanvas) {
     else pvRaf = null;
   };
   const kickPv = () => { if (!pvRaf) pvRaf = requestAnimationFrame(loop); };
-  const bumpCount = (n = 1) => { count += n; localStorage.setItem(KEY, String(count)); showCount(); };
+  const bumpCount = (n = 1) => {
+    const prev = count;
+    count += n; localStorage.setItem(KEY, String(count)); showCount();
+    if (prev < GOAL && count >= GOAL) {
+      const w = pvStage.clientWidth, h = pvStage.clientHeight;
+      for (let i = 0; i < 50; i++) addPetal(Math.random() * w, -10 + Math.random() * (h * 0.25), 36);
+      for (let i = 0; i < 7; i++) addGlow(w * (0.14 + Math.random() * 0.72), h * (0.5 + Math.random() * 0.35));
+    }
+  };
   let lastMove = 0;
   pvStage.addEventListener("click", e => {
     const r = pvStage.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
