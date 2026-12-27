@@ -125,15 +125,18 @@ html.gate-open,html.gate-open body{overflow:hidden;touch-action:none}
 .vm-slot{position:relative;display:flex;flex-direction:column;align-items:center;height:100%;justify-content:flex-start}
 .vm-card{position:relative;width:100%;max-width:154px;aspect-ratio:3/4;border-radius:999px 999px 14px 14px;overflow:hidden;border:2px solid rgba(255,216,148,.78);box-shadow:0 10px 26px rgba(0,0,0,.48),0 0 0 4px rgba(122,14,66,.28);background:#2e0c1e;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
 .vm-card img{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.vm-card.groom img.vm-won-img{position:absolute;inset:0;opacity:0;transition:opacity .75s ease .55s}
+.vm-wrap.won .vm-card.groom img.vm-won-img{opacity:1}
 .vm-card.groom{cursor:grab;touch-action:none;will-change:transform}
 .vm-card.groom:active{cursor:grabbing}
 .vm-card.bride{animation:vmBrideFloat 3.2s ease-in-out infinite}
 .vm-wrap.won .vm-card.bride{animation:none}
 .vm-wrap.won .vm-card.groom{box-shadow:0 0 28px rgba(255,204,110,.65),0 0 0 4px rgba(255,216,148,.5)}
 @keyframes vmBrideFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
-.vm-name{position:absolute;left:0;right:0;bottom:0;padding:18px 6px 6px;font-size:13px;letter-spacing:.06em;color:#ffd894;background:linear-gradient(180deg,transparent,rgba(26,7,17,.88));text-align:center}
-.vm-garland{position:absolute;left:50%;top:12%;width:58%;max-width:170px;transform:translate(-50%,-18px) scale(.85);opacity:0;pointer-events:none;z-index:4;filter:drop-shadow(0 6px 14px rgba(0,0,0,.5));transition:transform .8s cubic-bezier(.22,1,.36,1),opacity .55s ease}
-.vm-wrap.won .vm-garland{transform:translate(4%,22px) scale(.92);opacity:1}
+.vm-name{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:18px 6px 6px;font-size:13px;letter-spacing:.06em;color:#ffd894;background:linear-gradient(180deg,transparent,rgba(26,7,17,.88));text-align:center}
+.vm-garland{position:absolute;left:42%;top:22%;width:150px;transform:translate(-50%,-50%) scale(.78);opacity:0;pointer-events:none;z-index:4;filter:drop-shadow(0 8px 16px rgba(0,0,0,.55))}
+.vm-wrap.won .vm-garland{animation:vmGarlandArc 1.15s cubic-bezier(.22,1,.36,1) forwards}
+@keyframes vmGarlandArc{0%{transform:translate(-62%,-10%) scale(.78) rotate(-14deg);opacity:0}18%{opacity:1}58%{transform:translate(20%,2%) scale(.94) rotate(4deg);opacity:1}100%{transform:translate(28%,18%) scale(.82) rotate(0deg);opacity:0}}
 .vm-canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
 .vm-meter{height:8px;width:84%;margin:14px auto 4px;border-radius:99px;background:rgba(255,216,148,.18);overflow:hidden}
 .vm-meter i{display:block;height:100%;width:0%;border-radius:99px;background:linear-gradient(90deg,#e98a15,#ffd894);transition:width .08s linear}
@@ -494,14 +497,37 @@ $("sheet").innerHTML = `
         <div class="vm-slot">
           <div class="vm-card groom" id="vmGroom">
             <img src="assets/varmaala-groom.jpg" alt="${esc(A.name)} in royal sherwani">
+            <img class="vm-won-img" src="assets/varmaala-groom-won.jpg" alt="${esc(A.name)} wearing the marigold and rose varmaala">
             <span class="vm-name">${esc(A.name)}</span>
           </div>
         </div>
-        <svg class="vm-garland" viewBox="0 0 180 70" fill="none" aria-hidden="true">
-          <path d="M12 10 Q90 88 168 10" stroke="#c84b11" stroke-width="16" stroke-linecap="round"/>
-          <path d="M12 10 Q90 88 168 10" stroke="#f59e0b" stroke-width="11" stroke-dasharray="1 13" stroke-linecap="round"/>
-          <path d="M12 10 Q90 88 168 10" stroke="#ffd894" stroke-width="5" stroke-dasharray="1 18" stroke-linecap="round"/>
-          <circle cx="90" cy="48" r="8" fill="#b51c5f" stroke="#ffd894" stroke-width="2"/>
+        <svg class="vm-garland" viewBox="0 0 180 120" fill="none" aria-hidden="true">
+          <!-- Matching marigold, white jasmine & crimson rose varmaala -->
+          <path d="M26 14 C32 76, 62 96, 90 96 C118 96, 148 76, 154 14" stroke="#8a2d10" stroke-width="2" opacity=".45"/>
+          <!-- Orange marigold clusters -->
+          <g fill="#f5820d" stroke="#c94b0c" stroke-width=".9">
+            <circle cx="29" cy="24" r="9"/><circle cx="38" cy="52" r="9.5"/><circle cx="58" cy="82" r="10"/><circle cx="75" cy="92" r="9.5"/>
+            <circle cx="151" cy="24" r="9"/><circle cx="142" cy="52" r="9.5"/><circle cx="122" cy="82" r="10"/><circle cx="105" cy="92" r="9.5"/>
+          </g>
+          <g fill="#fbbf24" opacity=".8">
+            <circle cx="27" cy="21" r="3.4"/><circle cx="36" cy="49" r="3.6"/><circle cx="56" cy="79" r="3.8"/><circle cx="73" cy="89" r="3.4"/>
+            <circle cx="149" cy="21" r="3.4"/><circle cx="140" cy="49" r="3.6"/><circle cx="120" cy="79" r="3.8"/><circle cx="103" cy="89" r="3.4"/>
+          </g>
+          <!-- Creamy white jasmine buds -->
+          <g fill="#fff8e8" stroke="#d8c39b" stroke-width=".8">
+            <circle cx="46" cy="68" r="6"/><circle cx="52" cy="73" r="4.5"/><circle cx="42" cy="73" r="4.5"/>
+            <circle cx="134" cy="68" r="6"/><circle cx="128" cy="73" r="4.5"/><circle cx="138" cy="73" r="4.5"/>
+            <circle cx="84" cy="105" r="4.2"/><circle cx="90" cy="107" r="4.5"/><circle cx="96" cy="105" r="4.2"/>
+          </g>
+          <!-- Crimson roses -->
+          <g fill="#b91c38" stroke="#720c22" stroke-width="1">
+            <circle cx="32" cy="38" r="8.5"/><circle cx="148" cy="38" r="8.5"/>
+            <circle cx="90" cy="95" r="9.5"/>
+            <circle cx="80" cy="113" r="5.5"/><circle cx="90" cy="115" r="6"/><circle cx="100" cy="113" r="5.5"/>
+          </g>
+          <g fill="#f0627f" opacity=".65">
+            <circle cx="30" cy="36" r="2.8"/><circle cx="146" cy="36" r="2.8"/><circle cx="88" cy="93" r="3.2"/>
+          </g>
         </svg>
         <canvas class="vm-canvas" id="vmCanvas" aria-hidden="true"></canvas>
       </div>
