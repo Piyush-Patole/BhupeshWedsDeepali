@@ -81,11 +81,70 @@ input,select{width:100%;min-height:52px;padding:10px 16px;font:inherit;color:inh
 form .btn{margin:6px 0 0}
 .end{background:var(--rani);color:#ffe9cf;padding:60px 26px calc(env(safe-area-inset-bottom) + 72px)}
 .end .names,.end .and{color:#ffd894}.end p{text-wrap:balance}
-@media(prefers-reduced-motion:reduce){.hint i{animation:none}}
+/* Spot the Ring entrance gate */
+html.gate-open,html.gate-open body{overflow:hidden;touch-action:none}
+.gate{position:fixed;inset:0;z-index:8;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:calc(env(safe-area-inset-top) + 24px) 18px calc(env(safe-area-inset-bottom) + 24px);text-align:center;color:var(--cream);background:radial-gradient(ellipse at 50% 42%,#4e1430 0%,#260c19 72%,#1a0811 100%);transition:opacity .7s ease,visibility .7s ease}
+.gate.gone{opacity:0;visibility:hidden;pointer-events:none}
+.gate-skip{position:absolute;top:calc(env(safe-area-inset-top) + 14px);right:14px;z-index:5;padding:7px 14px;border:1px solid rgba(255,216,148,.42);border-radius:99px;background:rgba(38,12,25,.65);color:#ffe8bf;font:14px/1 Marcellus,Georgia,serif;cursor:pointer}
+.gate-skip:focus-visible,.ring-btn:focus-visible,.gate-enter:focus-visible{outline:2px solid var(--mari);outline-offset:2px}
+.gate-head{max-width:420px}
+.gate-head .orn{width:140px;margin:4px auto 8px;color:#ffd894}
+.gate-title{font:400 clamp(38px,10vw,54px)/1.02 "Imperial Script","Rozha One",cursive;color:#ffd894;text-shadow:0 2px 18px rgba(255,190,90,.28)}
+.gate-sub{font-size:clamp(14px,3.8vw,17px);color:#f5dfc0;margin-top:4px;text-wrap:balance}
+.ring-stage{position:relative;width:min(94vw,520px);aspect-ratio:16/9;border-radius:18px;overflow:hidden;border:1.5px solid rgba(255,216,148,.55);box-shadow:0 16px 46px rgba(0,0,0,.52),0 0 0 6px rgba(122,14,66,.26);cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent;background:#260c19}
+.ring-stage img{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none;transition:transform .8s ease,filter .6s ease}
+.gate.found .ring-stage img{transform:scale(1.04);filter:brightness(.48) blur(2px)}
+.ring-btn{position:absolute;left:72%;top:76%;width:52px;height:52px;transform:translate(-50%,-50%);display:grid;place-items:center;border:0;border-radius:50%;background:transparent;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent;z-index:2;transition:transform .45s cubic-bezier(.22,1,.36,1),opacity .45s ease}
+.ring-btn svg{width:28px;height:28px;filter:drop-shadow(0 0 5px rgba(255,216,148,.75)) drop-shadow(0 1px 3px rgba(0,0,0,.65));animation:ringTwinkle 2.8s ease-in-out infinite}
+.ring-btn.hint-glow::before{content:"";position:absolute;inset:2px;border-radius:50%;border:2px solid #ffd894;animation:ringPulse 1.3s ease-out infinite}
+.gate.found .ring-btn{transform:translate(-50%,-50%) scale(1.65);opacity:0;pointer-events:none}
+@keyframes ringTwinkle{0%,100%{transform:scale(1);opacity:.92}50%{transform:scale(1.1);opacity:1}}
+@keyframes ringPulse{0%{transform:scale(.65);opacity:.95}100%{transform:scale(1.35);opacity:0}}
+.ring-miss{position:absolute;width:36px;height:36px;border-radius:50%;border:2px solid rgba(255,216,148,.8);pointer-events:none;transform:translate(-50%,-50%) scale(.2);animation:missPop .55s ease-out forwards}
+@keyframes missPop{to{transform:translate(-50%,-50%) scale(1.45);opacity:0}}
+.ring-spark{position:absolute;left:72%;top:76%;width:7px;height:7px;border-radius:50%;background:#ffd894;box-shadow:0 0 10px #ffd894;pointer-events:none;animation:sparkFly .85s cubic-bezier(.16,.84,.44,1) forwards}
+@keyframes sparkFly{0%{transform:translate(-50%,-50%) scale(1);opacity:1}100%{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(0);opacity:0}}
+.gate-hint{min-height:24px;font-size:15px;color:#ffdca3;opacity:.92;text-wrap:balance;transition:opacity .25s ease}
+.gate-reveal{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px;text-align:center;opacity:0;pointer-events:none;transform:scale(.94);transition:opacity .55s ease .15s,transform .55s cubic-bezier(.22,1,.36,1) .15s}
+.gate.found .gate-reveal{opacity:1;pointer-events:auto;transform:scale(1)}
+.gate-reveal .gr-eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#ffd894}
+.gate-reveal .gr-names{font:400 clamp(30px,8vw,46px)/1.02 "Imperial Script","Rozha One",cursive;color:#fff2dc;margin-top:4px;text-shadow:0 2px 14px rgba(0,0,0,.55)}
+.gate-reveal .gr-date{font-size:clamp(18px,4.8vw,24px);color:#ffd894;margin-top:4px}
+.gate-reveal .gr-place{font-size:13px;color:#f5dfc0;margin-top:2px}
+.gate-enter{margin-top:12px;padding:11px 26px;border:1px solid rgba(255,216,148,.65);border-radius:99px;background:linear-gradient(135deg,#9b1652,#6e0c3a);color:#fff2dc;font:15px/1 Marcellus,Georgia,serif;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+.gate-enter:hover{filter:brightness(1.08)}
+@media(prefers-reduced-motion:reduce){.hint i,.ring-btn svg,.ring-btn.hint-glow::before{animation:none}}
 </style>
 </head>
 <body>
 <div class="load" id="load"><b id="mono"></b><u><s id="bar"></s></u></div>
+<div class="gate" id="gate" role="dialog" aria-modal="true" aria-label="Spot the ring to unlock the wedding dates">
+  <button class="gate-skip" id="gateSkip" type="button">Skip &rarr;</button>
+  <div class="gate-head">
+    <div id="gateLotus"></div>
+    <div class="gate-title">Spot the Ring</div>
+    <div id="gateOrn"></div>
+    <p class="gate-sub">Find the hidden wedding ring to reveal the dates</p>
+  </div>
+  <div class="ring-stage" id="ringStage">
+    <img src="assets/og-banner.jpg" alt="Royal haveli wedding entrance">
+    <button class="ring-btn" id="ringBtn" type="button" aria-label="Tap the hidden wedding ring">
+      <svg viewBox="0 0 32 32" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M16 5l3.5 4.2-3.5 2.4-3.5-2.4z" fill="#fff6e6" stroke="#ffd894" stroke-width="1.2"/>
+        <circle cx="16" cy="19.5" r="7.5" stroke="#ffd894" stroke-width="2.6"/>
+        <circle cx="16" cy="19.5" r="7.5" stroke="#fff3cf" stroke-width=".9" opacity=".6"/>
+      </svg>
+    </button>
+    <div class="gate-reveal" id="gateReveal">
+      <div class="gr-eyebrow">You found the ring!</div>
+      <div class="gr-names" id="grNames"></div>
+      <div class="gr-date">26 &ndash; 27 January 2027</div>
+      <div class="gr-place">Indore, Madhya Pradesh</div>
+      <button class="gate-enter" id="gateEnter" type="button">Open the Doors &darr;</button>
+    </div>
+  </div>
+  <p class="gate-hint" id="gateHint">Tap the glowing ring hidden near the palace steps</p>
+</div>
 <div class="stage" id="stage"><video id="film" muted playsinline preload="auto" poster="assets/og-banner.jpg" aria-hidden="true"></video><canvas id="petals" aria-hidden="true"></canvas></div>
 <div id="track"></div>
 <main class="sheet" id="sheet"></main>
@@ -427,6 +486,58 @@ if (DATA.music) {
   document.body.appendChild(btn);
   const audio = new Audio(DATA.music); audio.loop = true; let playing = false;
   btn.addEventListener("click", async () => { try { if (playing) { audio.pause(); btn.textContent = "♪"; } else { await audio.play(); btn.textContent = "❚❚"; } playing = !playing; } catch(e) {} });
+}
+
+/* 8. Spot the Ring entrance gate */
+const gate = $("gate"), ringStage = $("ringStage"), ringBtn = $("ringBtn"), gateHint = $("gateHint");
+if (gate && ringStage && ringBtn) {
+  document.documentElement.classList.add("gate-open");
+  $("gateLotus").innerHTML = LOTUS;
+  $("gateOrn").innerHTML = ORN();
+  $("grNames").textContent = `${A.name} & ${B.name}`;
+  let misses = 0, found = false;
+  const hints = [
+    "Warm\u2026 try looking near the glowing diyas on the steps",
+    "Getting closer! Check by the brass urli bowl on the right",
+    "Look for the golden diamond sparkle near the right bowl!"
+  ];
+  const closeGate = () => {
+    gate.classList.add("gone");
+    document.documentElement.classList.remove("gate-open");
+    unlockVideo();
+    requestSeek(true);
+  };
+  $("gateSkip").addEventListener("click", closeGate);
+  $("gateEnter").addEventListener("click", closeGate);
+  ringStage.addEventListener("click", e => {
+    if (found || e.target.closest("#ringBtn") || e.target.closest("#gateEnter")) return;
+    const r = ringStage.getBoundingClientRect();
+    const ripple = document.createElement("span");
+    ripple.className = "ring-miss";
+    ripple.style.left = `${((e.clientX - r.left) / r.width) * 100}%`;
+    ripple.style.top = `${((e.clientY - r.top) / r.height) * 100}%`;
+    ringStage.appendChild(ripple);
+    ripple.addEventListener("animationend", () => ripple.remove());
+    gateHint.textContent = hints[Math.min(misses, hints.length - 1)];
+    misses++;
+    if (misses >= 2) ringBtn.classList.add("hint-glow");
+  });
+  ringBtn.addEventListener("click", e => {
+    e.stopPropagation();
+    if (found) return;
+    found = true;
+    gate.classList.add("found");
+    gateHint.textContent = "";
+    unlockVideo();
+    for (let i = 0; i < 12; i++) {
+      const s = document.createElement("span"), a = (i / 12) * Math.PI * 2, dist = 34 + (i % 3) * 18;
+      s.className = "ring-spark";
+      s.style.setProperty("--dx", `${Math.cos(a) * dist}px`);
+      s.style.setProperty("--dy", `${Math.sin(a) * dist}px`);
+      ringStage.appendChild(s);
+      s.addEventListener("animationend", () => s.remove());
+    }
+  });
 }
 
 }
