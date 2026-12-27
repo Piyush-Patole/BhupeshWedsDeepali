@@ -16,11 +16,11 @@
 :root{--ivory:#fbf1e2;--rani:#8f1450;--wine:#4b1230;--gold:#a8742a;--mari:#e98a15;--night:#2c1a2c;--cream:#fff0d9;--w:min(100vw,calc(100lvh*.6));--t:min(var(--w),calc(100lvh*.47))}
 *{box-sizing:border-box;margin:0;min-width:0}
 html{background:#e9d3b8}
-body{font:17px/1.55 Marcellus,"Tiro Devanagari Hindi",Georgia,serif;color:var(--wine);overflow-x:clip;-webkit-font-smoothing:antialiased}
-.stage{position:fixed;top:0;left:50%;width:var(--w);height:100lvh;transform:translateX(-50%);overflow:hidden;background:linear-gradient(#f9ebd9,#f3dcc2);box-shadow:0 0 60px rgba(75,18,48,.18)}
-.stage video,.stage canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.stage canvas{pointer-events:none}
-.card{position:absolute;left:0;right:0;top:0;padding:calc(env(safe-area-inset-top) + 7svh) 26px 0;text-align:center;visibility:hidden}
+body{font:17px/1.55 Marcellus,"Tiro Devanagari Hindi",Georgia,serif;color:var(--wine);overflow-x:clip;touch-action:pan-y;-webkit-font-smoothing:antialiased}
+.stage{position:fixed;top:0;left:50%;width:var(--w);height:100lvh;transform:translate3d(-50%,0,0);will-change:transform;contain:layout paint;pointer-events:none;overflow:hidden;background:linear-gradient(#f9ebd9,#f3dcc2);box-shadow:0 0 60px rgba(75,18,48,.18)}
+.stage video,.stage canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;transform:translateZ(0)}
+.card{position:absolute;left:0;right:0;top:0;padding:calc(env(safe-area-inset-top) + 7svh) 26px 0;text-align:center;visibility:hidden;will-change:opacity,transform;backface-visibility:hidden}
+.card .write{will-change:clip-path}
 .card::before{content:"";position:absolute;inset:-6% -20% -14%;z-index:-1;background:radial-gradient(closest-side,rgba(255,246,230,.88),rgba(255,246,230,.55) 55%,transparent)}
 .card.night{color:var(--cream)}.card.night::before{background:radial-gradient(closest-side,rgba(44,20,38,.6),transparent)}
 .names{font-family:"Imperial Script","Rozha One",cursive;font-size:clamp(48px,calc(var(--t)*.185),104px);line-height:.98;color:var(--rani);padding:.08em .1em}
@@ -38,7 +38,7 @@ body{font:17px/1.55 Marcellus,"Tiro Devanagari Hindi",Georgia,serif;color:var(--
 .hint i{display:block;width:1px;height:34px;margin:10px auto 0;background:var(--rani);transform-origin:top;animation:drip 1.8s infinite}
 @keyframes drip{0%{transform:scaleY(0)}55%{transform:scaleY(1);opacity:1}100%{transform:scaleY(1);opacity:0}}
 .load{position:fixed;inset:0;z-index:9;display:grid;place-content:center;justify-items:center;gap:18px;background:var(--ivory);transition:opacity .9s,visibility .9s}
-.load.done{opacity:0;visibility:hidden}
+.load.done{opacity:0;visibility:hidden;pointer-events:none}
 .load b{font:400 64px/1 "Imperial Script",cursive;color:var(--rani)}
 .load u{display:block;width:150px;height:2px;background:#e7d2b4}.load s{display:block;height:100%;width:100%;background:var(--gold);transform:scaleX(0);transform-origin:left}
 .song{position:fixed;z-index:5;right:max(16px,calc(50vw - var(--w)/2 + 16px));bottom:calc(env(safe-area-inset-bottom) + 18px);width:48px;height:48px;border:0;border-radius:50%;background:rgba(255,246,230,.93);color:var(--rani);font-size:20px;box-shadow:0 4px 18px rgba(75,18,48,.25)}
@@ -174,28 +174,104 @@ SCENES.forEach((s, i) => {
 });
 const vh = () => stage.offsetHeight / 100;
 const size = () => $("track").style.height = (y + 100) * vh() + "px"; size();
-ScrollTrigger.create({ animation: tl, trigger: "#track", start: "top top", end: () => "+=" + y * vh(), scrub: calm ? true : .5 });
-let wide = innerWidth; addEventListener("resize", () => { if (innerWidth !== wide) { wide = innerWidth; size(); ScrollTrigger.refresh(); } });
+ScrollTrigger.create({ animation: tl, trigger: "#track", start: "top top", end: () => "+=" + y * vh(), scrub: calm ? true : .4 });
+let wide = innerWidth; addEventListener("resize", () => { if (innerWidth !== wide) { wide = innerWidth; size(); resizePetals(); ScrollTrigger.refresh(); } });
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => ScrollTrigger.refresh());
 
-/* 2. film: loaded fully first, so every phone can jump to any frame */
+/* 2. film: loaded fully first, with seek-coalescing so mobile decoders never jam */
 const v = $("film"), bar = $("bar");
-const loadVideo = () => fetch(DATA.video).then(r => { if (!r.ok) throw 0; const n = +r.headers.get("content-length") || 0, rd = r.body.getReader();
-  let got = 0, chunks = []; const pump = () => rd.read().then(({ done, value }) => { if (done) return;
-    chunks.push(value); got += value.length; bar.style.transform = `scaleX(${n ? got / n : .55})`; return pump(); });
-  return pump().then(() => { bar.style.transform = "scaleX(1)"; return URL.createObjectURL(new Blob(chunks, { type: "video/mp4" })); });
-}).catch(() => DATA.video);
-loadVideo().then(src => new Promise(ok => { v.muted = true; v.playsInline = true; v.preload = "auto";
-  v.addEventListener("loadedmetadata", ok, { once: true }); v.addEventListener("error", ok, { once: true }); v.src = src; v.load();
-})).then(() => { const paint = () => { if (v.readyState > 1 && Math.abs(v.currentTime - film.t) > .045) v.currentTime = film.t; requestAnimationFrame(paint); };
-  v.currentTime = 0; requestAnimationFrame(paint); $("load").classList.add("done"); });
+const clampTime = t => {
+  const max = Number.isFinite(v.duration) && v.duration > 0 ? Math.max(0, v.duration - 0.05) : t;
+  return Math.max(0, Math.min(max, t));
+};
+const filmVisible = () => scrollY <= (y + 110) * vh();
+let lastSeekTarget = -1, seekPending = false;
+const requestSeek = (force = false) => {
+  if (v.readyState < 1 || !filmVisible()) return;
+  const target = clampTime(film.t);
+  if (v.seeking) { seekPending = true; return; }
+  if (!force && Math.abs(v.currentTime - target) < 0.035 && Math.abs(lastSeekTarget - target) < 0.01) return;
+  lastSeekTarget = target;
+  seekPending = false;
+  try { v.currentTime = target; } catch (e) {}
+};
+v.addEventListener("seeked", () => {
+  if (seekPending) requestSeek();
+});
+const unlockVideo = () => {
+  const p = v.play();
+  if (p && p.then) p.then(() => { v.pause(); requestSeek(true); }).catch(() => {});
+};
+addEventListener("touchstart", unlockVideo, { once: true, passive: true });
+addEventListener("pointerdown", unlockVideo, { once: true, passive: true });
 
-/* 3. petals: a few falling over the haldi and sangeet scenes */
-const cvs = $("petals"), ctx = cvs.getContext("2d"), petals = Array.from({ length: 14 }, () => ({ x: Math.random(), y: Math.random(), r: 4 + Math.random() * 5, a: Math.random() * 6.28, v: .0004 + Math.random() * .0007, d: Math.random() * .003 }));
-const drawPetals = () => { const w = cvs.width = stage.clientWidth, h = cvs.height = stage.clientHeight; ctx.clearRect(0, 0, w, h);
-  const on = (film.t > 9.5 && film.t < 11.2) || (film.t > 13.6 && film.t < 16);
-  if (on) petals.forEach(p => { p.y += p.v * h; p.x += Math.sin(p.a) * p.d * w; p.a += .012; if (p.y > h + 10) { p.y = -10; p.x = Math.random(); }
-    ctx.save(); ctx.translate(p.x * w, p.y); ctx.rotate(p.a); ctx.fillStyle = "rgba(233,138,21,.7)"; ctx.beginPath(); ctx.ellipse(0, 0, p.r, p.r * .55, 0, 0, 6.283); ctx.fill(); ctx.restore(); });
-  requestAnimationFrame(drawPetals); };
+const loadVideo = () => {
+  const ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
+  const timer = ctrl ? setTimeout(() => ctrl.abort(), 30000) : null;
+  return fetch(DATA.video, ctrl ? { signal: ctrl.signal } : undefined).then(r => {
+    if (!r.ok) throw 0;
+    const n = +r.headers.get("content-length") || 0;
+    if (!r.body || !r.body.getReader) return r.blob().then(b => { bar.style.transform = "scaleX(1)"; return URL.createObjectURL(b); });
+    const rd = r.body.getReader();
+    let got = 0, chunks = [];
+    const pump = () => rd.read().then(({ done, value }) => {
+      if (done) return;
+      chunks.push(value); got += value.length;
+      bar.style.transform = `scaleX(${n ? Math.min(1, got / n) : .55})`;
+      return pump();
+    });
+    return pump().then(() => { bar.style.transform = "scaleX(1)"; return URL.createObjectURL(new Blob(chunks, { type: "video/mp4" })); });
+  }).catch(() => DATA.video).finally(() => { if (timer) clearTimeout(timer); });
+};
+loadVideo().then(src => new Promise(ok => {
+  let done = false;
+  const finish = () => { if (!done) { done = true; ok(); } };
+  v.muted = true; v.playsInline = true; v.preload = "auto";
+  v.addEventListener("loadedmetadata", finish, { once: true });
+  v.addEventListener("canplay", finish, { once: true });
+  v.addEventListener("error", finish, { once: true });
+  setTimeout(finish, 4000);
+  v.src = src; v.load();
+})).then(() => {
+  requestSeek(true);
+  unlockVideo();
+  const paint = () => {
+    if (filmVisible()) requestSeek();
+    requestAnimationFrame(paint);
+  };
+  requestAnimationFrame(paint);
+  $("load").classList.add("done");
+});
+
+/* 3. petals: a few falling over the haldi and sangeet scenes (resized only when needed) */
+const cvs = $("petals"), ctx = cvs.getContext("2d");
+let pw = 0, ph = 0, petalsDirty = false;
+const resizePetals = () => {
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  pw = stage.clientWidth; ph = stage.clientHeight;
+  cvs.width = Math.max(1, Math.round(pw * dpr));
+  cvs.height = Math.max(1, Math.round(ph * dpr));
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+};
+resizePetals();
+const petals = Array.from({ length: 14 }, () => ({ x: Math.random(), y: Math.random(), r: 4 + Math.random() * 5, a: Math.random() * 6.28, v: .0004 + Math.random() * .0007, d: Math.random() * .003 }));
+const drawPetals = () => {
+  const on = filmVisible() && ((film.t > 9.5 && film.t < 11.2) || (film.t > 13.6 && film.t < 16));
+  if (on) {
+    ctx.clearRect(0, 0, pw, ph);
+    petals.forEach(p => {
+      p.y += p.v * ph; p.x += Math.sin(p.a) * p.d * pw; p.a += .012;
+      if (p.y > ph + 10) { p.y = -10; p.x = Math.random(); }
+      ctx.save(); ctx.translate(p.x * pw, p.y); ctx.rotate(p.a);
+      ctx.fillStyle = "rgba(233,138,21,.7)"; ctx.beginPath(); ctx.ellipse(0, 0, p.r, p.r * .55, 0, 0, 6.283); ctx.fill(); ctx.restore();
+    });
+    petalsDirty = true;
+  } else if (petalsDirty) {
+    ctx.clearRect(0, 0, pw, ph);
+    petalsDirty = false;
+  }
+  requestAnimationFrame(drawPetals);
+};
 requestAnimationFrame(drawPetals);
 
 /* 4. the paper sheet below the film */
