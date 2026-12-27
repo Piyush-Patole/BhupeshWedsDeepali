@@ -118,7 +118,7 @@ html.gate-open,html.gate-open body{overflow:hidden;touch-action:none}
 /* Royal Varmaala Game */
 .vm-wrap{margin-top:8px;padding:18px 14px 20px;border-radius:22px;background:radial-gradient(ellipse at 50% 0%,#541634 0%,#2d0d1d 72%,#1e0813 100%);border:1.5px solid rgba(255,216,148,.52);box-shadow:0 16px 40px rgba(38,10,22,.36);color:#fff2dc;position:relative;overflow:hidden}
 .vm-sub{font-size:15px;color:#f5dfc0;margin:2px auto 14px;max-width:320px;text-wrap:balance}
-.vm-arena{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:end;height:clamp(250px,62vw,300px);padding:14px 8px 10px;border-radius:16px;background:radial-gradient(ellipse at 50% 35%,rgba(255,204,120,.16),transparent 65%);border:1px solid rgba(255,216,148,.24);overflow:hidden;touch-action:pan-y}
+.vm-arena{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:end;height:clamp(320px,78vw,380px);padding:14px 8px 10px;border-radius:16px;background:radial-gradient(ellipse at 50% 35%,rgba(255,204,120,.16),transparent 65%);border:1px solid rgba(255,216,148,.24);overflow:hidden;touch-action:pan-y}
 .vm-target{position:absolute;left:50%;right:8px;top:24px;border-top:1.5px dashed rgba(255,216,148,.65);pointer-events:none;z-index:2;transition:opacity .35s ease}
 .vm-target span{position:absolute;right:2px;top:-18px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#ffd894;opacity:.9}
 .vm-wrap.won .vm-target{opacity:0}
@@ -654,7 +654,7 @@ if (gate && ringStage && ringBtn) {
 const vmWrap = $("vmWrap"), vmArena = $("vmArena"), vmGroom = $("vmGroom"), vmBar = $("vmBar"), vmStatus = $("vmStatus"), vmLift = $("vmLift"), vmReset = $("vmReset"), vmCanvas = $("vmCanvas");
 if (vmWrap && vmGroom && vmCanvas) {
   const ctx = vmCanvas.getContext("2d");
-  const MAX_DROP = 64;
+  const MAX_DROP = 130;
   let pos = MAX_DROP, vel = 0, won = false, dragging = false, startY = 0, startPos = MAX_DROP, holding = false, holdTimer = null, rafId = null;
   let burst = [];
   const resizeVm = () => {
@@ -678,8 +678,8 @@ if (vmWrap && vmGroom && vmCanvas) {
     let active = false;
     if (!won) {
       if (!dragging) {
-        if (holding) { vel -= 1.35; active = true; }
-        else if (pos < MAX_DROP) { vel += 0.19; active = true; }
+        if (holding) { vel -= 1.15; active = true; }
+        else if (pos < MAX_DROP) { vel += 0.22; active = true; }
         vel *= 0.9;
         pos += vel;
         if (pos > MAX_DROP) { pos = MAX_DROP; vel = Math.abs(vel) > 1.2 ? -vel * 0.32 : 0; }
@@ -734,7 +734,7 @@ if (vmWrap && vmGroom && vmCanvas) {
   const endDrag = () => { if (dragging) { dragging = false; kick(); } };
   vmGroom.addEventListener("pointerup", endDrag);
   vmGroom.addEventListener("pointercancel", endDrag);
-  vmLift.addEventListener("click", () => { if (!won) { vel -= 7.8; kick(); } });
+  vmLift.addEventListener("click", () => { if (!won) { vel -= 9.5; kick(); } });
   vmLift.addEventListener("pointerdown", () => { if (!won) { holding = true; kick(); } });
   const stopHold = () => { holding = false; };
   addEventListener("pointerup", stopHold);
