@@ -149,32 +149,32 @@ const SCENES = [
   { at: [13.96, 15.3],  cards: N.list, two: N.two, night: 1 },
   { at: [17.5, 17.6],   cards: [wedding, ...R.list], two: R.two, night: 1 }
 ];
-const stage = $("stage"), film = { t: 0 }, HOLD = 78, PACE = 46; // screen-percent of scroll per card, and per second of film
+const stage = $("stage"), film = { t: 0 }, HOLD = 62, GO = 72; // uniform screen-percent of scroll per card and per scene transition
 gsap.registerPlugin(ScrollTrigger); ScrollTrigger.config({ ignoreMobileResize: true });
 const tl = gsap.timeline({ defaults: { ease: "none" } });
 let y = 0, last = 0;
 stage.insertAdjacentHTML("beforeend", `<div class="hint" id="hint"><span>${esc(W.open)}</span><i></i></div>`);
-tl.to("#hint", { autoAlpha: 0, duration: 14 }, 4);
+tl.to("#hint", { autoAlpha: 0, duration: 10 }, 2);
 SCENES.forEach((s, i) => {
-  const go = (s.at[0] - last) * PACE;
+  const go = i ? GO : 0;
   if (i) { tl.to(film, { t: s.at[0], duration: go }, y); y += go; }
   last = s.at[0];
-  const hold = i ? s.cards.length * HOLD : 18;
+  const hold = i ? s.cards.length * HOLD : 10;
   if (s.cards.length) { tl.to(film, { t: s.at[1], duration: hold }, y); last = s.at[1]; }
   if (i) s.cards.forEach((html, k) => {
     const el = document.createElement("div"), at = y + k * HOLD, end = i === SCENES.length - 1 && k === s.cards.length - 1;
     el.className = "card" + (s.night ? " night" : "") + (s.two ? " two" : ""); el.innerHTML = html; stage.append(el);
-    tl.set(el, { visibility: "visible" }, at - 16).fromTo(el, { opacity: 0 }, { opacity: 1, duration: 10 }, at - 16);
+    tl.set(el, { visibility: "visible" }, at - 12).fromTo(el, { opacity: 0 }, { opacity: 1, duration: 9 }, at - 12);
     const kids = [...el.children];
-    tl.fromTo(kids, { y: 22, opacity: 0 }, { y: 0, opacity: 1, duration: 12, stagger: 2.5, ease: "power2.out" }, at - 14);
-    el.querySelectorAll(".write").forEach((n, j) => tl.fromTo(n, { clipPath: "inset(-20% 100% -20% 0%)" }, { clipPath: "inset(-20% -10% -20% 0%)", duration: 22, ease: "power1.inOut" }, at - 10 + j * 9));
-    if (!end) tl.to(el, { opacity: 0, y: -26, duration: 12 }, at + HOLD - 28).set(el, { visibility: "hidden" }, at + HOLD - 16);
+    tl.fromTo(kids, { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 10, stagger: 2, ease: "power2.out" }, at - 10);
+    el.querySelectorAll(".write").forEach((n, j) => tl.fromTo(n, { clipPath: "inset(-20% 100% -20% 0%)" }, { clipPath: "inset(-20% -10% -20% 0%)", duration: 18, ease: "power1.inOut" }, at - 8 + j * 7));
+    if (!end) tl.to(el, { opacity: 0, y: -22, duration: 10 }, at + HOLD - 22).set(el, { visibility: "hidden" }, at + HOLD - 12);
   });
   y += hold;
 });
 const vh = () => stage.offsetHeight / 100;
 const size = () => $("track").style.height = (y + 100) * vh() + "px"; size();
-ScrollTrigger.create({ animation: tl, trigger: "#track", start: "top top", end: () => "+=" + y * vh(), scrub: calm ? true : .4 });
+ScrollTrigger.create({ animation: tl, trigger: "#track", start: "top top", end: () => "+=" + y * vh(), scrub: calm ? true : .25 });
 let wide = innerWidth; addEventListener("resize", () => { if (innerWidth !== wide) { wide = innerWidth; size(); resizePetals(); ScrollTrigger.refresh(); } });
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => ScrollTrigger.refresh());
 
