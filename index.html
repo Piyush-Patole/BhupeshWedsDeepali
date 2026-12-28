@@ -21,26 +21,27 @@ body{font:18px/1.55 Marcellus,"Tiro Devanagari Hindi",Georgia,serif;color:var(--
 .stage::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(32,10,22,.28) 0%,rgba(32,10,22,.10) 45%,rgba(32,10,22,.34) 100%),radial-gradient(ellipse at 50% 44%,transparent 42%,rgba(32,10,22,.44) 100%)}
 .stage video,.stage canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;transform:translateZ(0)}
 .stage canvas{z-index:2}
-.card{position:absolute;left:0;right:0;top:0;z-index:3;padding:calc(env(safe-area-inset-top) + 7svh) 22px 0;text-align:center;visibility:hidden;will-change:opacity,transform;backface-visibility:hidden}
+.card{position:absolute;left:0;right:0;top:0;z-index:3;padding:calc(env(safe-area-inset-top) + 3svh) 20px 0;text-align:center;visibility:hidden;will-change:opacity,transform;backface-visibility:hidden}
 .card .write{will-change:clip-path}
 .card::before{content:"";position:absolute;inset:-6% -20% -14%;z-index:-1;background:radial-gradient(closest-side,rgba(248,233,207,.88),rgba(248,233,207,.62) 55%,transparent)}
 .card.night{color:var(--cream)}.card.night::before{background:radial-gradient(closest-side,rgba(38,13,26,.72),rgba(38,13,26,.42) 58%,transparent)}
-.names{font-family:"Imperial Script","Rozha One",cursive;font-size:clamp(56px,calc(var(--t)*.215),118px);line-height:.98;color:var(--rani);padding:.06em .1em;text-shadow:0 1px 12px rgba(255,244,224,.5)}
-.names.long{font-size:clamp(44px,calc(var(--t)*.16),88px)}
+.names{font-family:"Imperial Script","Rozha One",cursive;font-size:clamp(46px,calc(var(--t)*.18),102px);line-height:.98;color:var(--rani);padding:.04em .1em;text-shadow:0 1px 12px rgba(255,244,224,.5)}
+.names.long{font-size:clamp(36px,calc(var(--t)*.135),76px)}
 .night .names{color:#ffd894;text-shadow:0 2px 18px rgba(255,190,90,.28)}
-.and{display:block;font:italic 23px/1.4 Marcellus,Georgia,serif;color:var(--gold)}
+.and{display:block;font:italic 19px/1.35 Marcellus,Georgia,serif;color:var(--gold)}
 .night .and{color:#f3c474}
-.hi{font-family:"Tiro Devanagari Hindi",serif;font-size:clamp(30px,calc(var(--t)*.095),42px);line-height:1.5;color:var(--rani);text-shadow:0 1px 12px rgba(255,244,224,.55)}
-.big{font-size:clamp(24px,calc(var(--t)*.082),40px);line-height:1.2;text-wrap:balance}
-.fn{font-family:"Imperial Script","Rozha One",cursive;font-size:clamp(50px,calc(var(--t)*.175),92px);line-height:1.05;color:var(--rani);text-shadow:0 1px 12px rgba(255,244,224,.5)}
+.hi{font-family:"Tiro Devanagari Hindi",serif;font-size:clamp(24px,calc(var(--t)*.08),36px);line-height:1.45;color:var(--rani);text-shadow:0 1px 12px rgba(255,244,224,.55)}
+.big{font-size:clamp(19px,calc(var(--t)*.066),34px);line-height:1.2;text-wrap:balance}
+.fn{font-family:"Imperial Script","Rozha One",cursive;font-size:clamp(40px,calc(var(--t)*.145),78px);line-height:1.02;color:var(--rani);text-shadow:0 1px 12px rgba(255,244,224,.5)}
 .night .fn{color:#ffd894;text-shadow:0 2px 18px rgba(255,190,90,.28)}
-.small{font-size:clamp(16px,calc(var(--t)*.049),21px);line-height:1.45;text-wrap:balance}.bless .big{font-size:clamp(22px,calc(var(--t)*.065),32px)}.bless p{max-width:300px;margin-inline:auto}.bless .gap{margin-top:10px}.gap{margin-top:16px}
-.two .fn{font-size:clamp(42px,calc(var(--t)*.13),68px)}
-.pair-gap{display:flex;align-items:center;justify-content:center;height:clamp(38px,6.5svh,58px);color:var(--gold)}
+.small{font-size:clamp(13.5px,calc(var(--t)*.04),18px);line-height:1.38;text-wrap:balance}.bless .big{font-size:clamp(18px,calc(var(--t)*.055),28px)}.bless p{max-width:280px;margin-inline:auto}.bless .gap{margin-top:8px}.gap{margin-top:10px}
+.two .fn{font-size:clamp(34px,calc(var(--t)*.108),58px)}
+.pair-gap{display:flex;align-items:center;justify-content:center;height:auto;margin:6px 0;color:var(--gold)}
 .night .pair-gap{color:#ffd894}
 .orn{display:block;width:min(168px,52%);height:18px;margin:8px auto 6px;color:var(--gold);opacity:.92}
+.card .orn{height:14px;margin:4px auto}
 .night .orn,.end .orn{color:#ffd894}
-.emblem{display:block;width:30px;height:30px;margin:0 auto 2px;color:var(--gold)}
+.emblem{display:block;width:24px;height:24px;margin:0 auto 1px;color:var(--gold)}
 .night .emblem{color:#ffd894}
 .list h3 .emblem{display:inline-block;width:19px;height:19px;margin:0 6px -3px 0;vertical-align:baseline;color:var(--gold)}
 .btn svg{width:17px;height:17px;margin-right:8px;flex-shrink:0}
