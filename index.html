@@ -609,16 +609,16 @@ tick(); setInterval(tick, 1000);
 
 /* 6. RSVP form removed (contact info shown instead) */
 
-/* 7. ambient music with soft luxury volume (24%) and smooth fade-in */
+/* 7. ambient music: starts at 3.2s (skipping silent intro), ON by default, 24% luxury volume */
 let startMusic = () => {};
 if (DATA.music) {
-  const TARGET_VOL = 0.24;
+  const TARGET_VOL = 0.24, START_AT = 3.2;
   const btn = document.createElement("button");
   btn.className = "song"; btn.type = "button"; btn.setAttribute("aria-label", "Toggle wedding music"); btn.textContent = "♪";
   document.body.appendChild(btn);
   const audio = new Audio(DATA.music); audio.loop = true; audio.preload = "auto"; audio.volume = 0;
-  let playing = false, startedOnce = false, fadeRaf = null;
-  const fadeTo = (goal, ms = 1800) => {
+  let playing = false, manualMute = false, fadeRaf = null, positioned = false;
+  const fadeTo = (goal, ms = 450) => {
     if (fadeRaf) cancelAnimationFrame(fadeRaf);
     const from = audio.volume, t0 = performance.now();
     const step = now => {
@@ -631,19 +631,38 @@ if (DATA.music) {
   };
   const playMusic = async () => {
     try {
+      if (!positioned && audio.readyState >= 1) { audio.currentTime = START_AT; positioned = true; }
+      else if (!positioned) { audio.addEventListener("loadedmetadata", () => { if (!positioned) { audio.currentTime = START_AT; positioned = true; } }, { once: true }); }
       await audio.play();
-      playing = true; startedOnce = true;
+      playing = true;
       btn.textContent = "❚❚"; btn.classList.add("playing");
-      fadeTo(TARGET_VOL, 2200);
+      fadeTo(TARGET_VOL, 450);
     } catch (e) {}
   };
   const pauseMusic = () => {
-    playing = false;
+    playing = false; manualMute = true;
     btn.textContent = "♪"; btn.classList.remove("playing");
-    fadeTo(0, 450);
+    fadeTo(0, 350);
   };
-  startMusic = () => { if (!startedOnce && !playing) playMusic(); };
-  btn.addEventListener("click", () => { if (playing) pauseMusic(); else playMusic(); });
+  startMusic = () => { if (!manualMute && !playing) playMusic(); };
+  // Try immediately on load, and on first touch/click anywhere (for mobile autoplay policies)
+  playMusic();
+  const firstGesture = () => {
+    if (!manualMute && !playing) playMusic();
+    if (playing) {
+      removeEventListener("touchstart", firstGesture);
+      removeEventListener("pointerdown", firstGesture);
+      removeEventListener("click", firstGesture);
+    }
+  };
+  addEventListener("touchstart", firstGesture, { passive: true });
+  addEventListener("pointerdown", firstGesture, { passive: true });
+  addEventListener("click", firstGesture, { passive: true });
+  btn.addEventListener("click", e => {
+    e.stopPropagation();
+    if (playing) pauseMusic();
+    else { manualMute = false; playMusic(); }
+  });
 }
 
 /* 8. Spot the Ring entrance gate */
