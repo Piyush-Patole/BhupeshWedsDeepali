@@ -54,7 +54,9 @@ body{font:18px/1.55 Marcellus,"Tiro Devanagari Hindi",Georgia,serif;color:var(--
 .load.done{opacity:0;visibility:hidden;pointer-events:none}
 .load b{font:400 72px/1 "Imperial Script",cursive;color:#ffd894;text-shadow:0 2px 20px rgba(255,190,90,.25)}
 .load u{display:block;width:160px;height:2px;background:rgba(255,216,148,.22)}.load s{display:block;height:100%;width:100%;background:#ffd894;transform:scaleX(0);transform-origin:left}
-.song{position:fixed;z-index:5;right:max(16px,calc(50vw - var(--w)/2 + 16px));bottom:calc(env(safe-area-inset-bottom) + 18px);width:48px;height:48px;border:0;border-radius:50%;background:rgba(255,246,230,.93);color:var(--rani);font-size:20px;box-shadow:0 4px 18px rgba(75,18,48,.25)}
+.song{position:fixed;z-index:6;right:max(16px,calc(50vw - var(--w)/2 + 16px));bottom:calc(env(safe-area-inset-bottom) + 18px);width:48px;height:48px;border:1px solid rgba(255,216,148,.62);border-radius:50%;background:rgba(56,12,33,.9);color:#ffd894;font-size:19px;cursor:pointer;box-shadow:0 6px 22px rgba(0,0,0,.38);backdrop-filter:blur(6px);transition:transform .2s ease,box-shadow .3s ease}
+.song.playing{box-shadow:0 0 0 4px rgba(255,216,148,.22),0 6px 24px rgba(0,0,0,.42)}
+.song:active{transform:scale(.94)}
 .sheet{position:relative;z-index:2;width:var(--w);margin:0 auto;text-align:center}
 .arch{display:block;width:100%;margin-bottom:-1px}
 .paper{background:var(--ivory);padding:10px 24px 72px}
@@ -225,7 +227,7 @@ const DATA = {
   ],
   story: "", photos: [], notes: [],
   rsvp: { whatsapp: "919893242494", by: "" },
-  music: "",
+  music: "assets/wedding-music.mp3",
   closing: "With love, the Yadav family", hashtag: "",
   words: { and: "and", blessings: "With the blessings of", open: "Scroll to open the doors", countdown: "Counting down to the celebrations",
     days: "days", hours: "hours", minutes: "minutes", seconds: "seconds", functions: "The celebrations", dress: "Wear", story: "Our story", photos: "The two of us",
@@ -607,13 +609,41 @@ tick(); setInterval(tick, 1000);
 
 /* 6. RSVP form removed (contact info shown instead) */
 
-/* 7. music button (only if music is set) */
+/* 7. ambient music with soft luxury volume (24%) and smooth fade-in */
+let startMusic = () => {};
 if (DATA.music) {
+  const TARGET_VOL = 0.24;
   const btn = document.createElement("button");
-  btn.className = "song"; btn.type = "button"; btn.setAttribute("aria-label", "Play music"); btn.textContent = "♪";
+  btn.className = "song"; btn.type = "button"; btn.setAttribute("aria-label", "Toggle wedding music"); btn.textContent = "♪";
   document.body.appendChild(btn);
-  const audio = new Audio(DATA.music); audio.loop = true; let playing = false;
-  btn.addEventListener("click", async () => { try { if (playing) { audio.pause(); btn.textContent = "♪"; } else { await audio.play(); btn.textContent = "❚❚"; } playing = !playing; } catch(e) {} });
+  const audio = new Audio(DATA.music); audio.loop = true; audio.preload = "auto"; audio.volume = 0;
+  let playing = false, startedOnce = false, fadeRaf = null;
+  const fadeTo = (goal, ms = 1800) => {
+    if (fadeRaf) cancelAnimationFrame(fadeRaf);
+    const from = audio.volume, t0 = performance.now();
+    const step = now => {
+      const k = Math.min(1, (now - t0) / ms);
+      audio.volume = from + (goal - from) * k;
+      if (k < 1) fadeRaf = requestAnimationFrame(step);
+      else if (goal === 0) audio.pause();
+    };
+    fadeRaf = requestAnimationFrame(step);
+  };
+  const playMusic = async () => {
+    try {
+      await audio.play();
+      playing = true; startedOnce = true;
+      btn.textContent = "❚❚"; btn.classList.add("playing");
+      fadeTo(TARGET_VOL, 2200);
+    } catch (e) {}
+  };
+  const pauseMusic = () => {
+    playing = false;
+    btn.textContent = "♪"; btn.classList.remove("playing");
+    fadeTo(0, 450);
+  };
+  startMusic = () => { if (!startedOnce && !playing) playMusic(); };
+  btn.addEventListener("click", () => { if (playing) pauseMusic(); else playMusic(); });
 }
 
 /* 8. Spot the Ring entrance gate */
@@ -634,6 +664,7 @@ if (gate && ringStage && ringBtn) {
     document.documentElement.classList.remove("gate-open");
     unlockVideo();
     requestSeek(true);
+    startMusic();
   };
   $("gateSkip").addEventListener("click", closeGate);
   $("gateEnter").addEventListener("click", closeGate);
